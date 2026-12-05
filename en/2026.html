@@ -156,9 +156,9 @@
 </aside>
 <main id="main">
 <section class="u26-hero"><div class="container">
-<p class="u26-kicker">Chain · 2026 additions · 2026-11-24</p>
-<h1 class="u26-h1">Five layers under the agent economy:<br/>accounts, identity, payments, card networks, x402</h1>
-<p class="u26-lede">ERC-4337 handles custom accounts without consensus changes; ERC-8004 handles why an unknown agent is trusted; AP2 handles authorisation evidence for agent payments; Visa TAP and Mastercard Agent Pay run real card-network transactions; Algorand x402 adds atomic and sponsored transactions to machine payments. The first three have very different status — a mature standard, a Draft and unconfirmed production — while card networks are live but do not replace AP2’s mandate layer.</p>
+<p class="u26-kicker">Chain · 2026 additions · 2026-12-06</p>
+<h1 class="u26-h1">Payment specs in the agent economy:<br>authorisation, identity, card networks and the x402 draft</h1>
+<p class="u26-lede">ERC-4337 handles custom accounts without consensus changes; ERC-8004 handles why an unknown agent is trusted; AP2 handles authorisation evidence for agent payments; Visa TAP and Mastercard Agent Pay run real card-network transactions; Algorand x402 adds atomic and sponsored transactions to machine payments. The first three have very different status — a mature standard, a Draft and unconfirmed production — while card networks are live but do not replace AP2’s mandate layer. December adds two x402 updates: the released @x402/svm 2.33.0 splits one Solana payment across up to nine recipients, while transaction-proof is a spec-only draft in which the buyer broadcasts and presents a hash.</p>
 <p class="u26-note">Separating live / Draft / unconfirmed-production / card-network-live / technical-integration is the point of this page. Do not write “has a spec” as “widely used”, or “card networks are live” as “AP2 is deployed”.</p>
 </div></section>
 <section class="u26-section"><div class="container">
@@ -188,7 +188,16 @@
 <circle cx="120" cy="214" r="6" style="fill:var(--cat-teal)"></circle>
 <text class="vz-t-strong" x="140" y="219">ERC-4337</text>
 <text class="vz-t-dim" x="140" y="239">协议 / 账户抽象</text></svg><figcaption>Newest first; ERC-4337 is a 2021 standard still foundational in 2026; TAP, Agent Pay, ERC-8004, AP2 and Algorand x402 sit alongside it.</figcaption></figure>
-<div class="u26-grid"><article class="u26-card" id="x402-transaction-proof">
+<div class="u26-grid"><article class="u26-card" id="x402-svm-splits">
+    <div class="u26-meta"><span class="u26-badge">2026-12-01</span><span class="u26-tag">Payment implementation / released</span></div>
+    <h2>x402 SVM splits: one payment to up to nine recipients</h2>
+    <p class="u26-p">The x402 Foundation published @x402/svm 2.33.0 on npm on 1 December: the exact scheme allows one Solana payment to split across a merchant plus up to eight additional recipients (nine legs) in a single transaction, for platform fees, revenue shares and referral commissions. The same version fixes verification that accepted a facilitator fee payer named inside protocol instructions.</p>
+    <dl class="u26-dl"><dt>Package / date</dt><dd>@x402/svm 2.33.0；npm 2026-12-01；tag latest</dd><dt>Splits</dt><dd>商户 + 最多 8 个额外收款方，共 9 条腿；金额为绝对单位</dd><dt>Limits</dt><dd>额外收款方合计须小于总额，商户余额须大于 0；v0/legacy ≤1232 字节，v1 ≤4096 字节</dd><dt>Advertised</dt><dd>facilitator 通过 maxSplits 声明；ataCreationSponsored 决定是否代建代币账户（租金约 0.002 SOL）</dd><dt>Verification fix</dt><dd>fee payer 出现在协议指令中即判无效；报 invalid_exact_svm_payload_transaction_fee_payer_transferring_funds</dd></dl>
+    <div class="u26-block"><b>Why it matters</b><p>It turns "one call, multiple payees" from a concept into a released SDK capability: platform fees, revenue shares and referral commissions settle in one atomic transaction instead of several requests. For teams using x402 for machine payments, this is a December feature they can upgrade to directly.</p></div>
+    
+    <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>Message-size limits mean the practical number of extra recipients can be below eight; splits depend on a facilitator advertising maxSplits and are not universal. The changelog does not describe an exploited incident for the fee-payer fix, so it cannot be written up as "fixed an attack". The Python package x402 2.30.0 appeared on 02 December but its description does not mention splits — whether it includes them needs testing. Source is a third-party reading of the official changelog and spec, not a directly verified x402 Foundation page.</p></div>
+    <p class="u26-src">Sources：<a href="https://solanahub.de/en/news/x402-svm-split-zahlungen" rel="noopener" target="_blank">SolanaHub report (12-03, cites official changelog and spec)</a></p>
+  </article><article class="u26-card" id="x402-transaction-proof">
     <div class="u26-meta"><span class="u26-badge">2026-12-01</span><span class="u26-tag">Payment protocol / draft</span></div>
     <h2>x402 transaction-proof: the buyer broadcasts and presents a hash</h2>
     <p class="u26-p">x402 PR #4545 opened on 1 December adds transaction-proof: the buyer broadcasts an ERC-20 or native ETH transfer and presents the transaction hash; the facilitator submits nothing and only reads the chain to mark the hash as spent. It belongs to the client-submitted (payment proof) method family and supersedes the January TXID payload draft #1004.</p>
