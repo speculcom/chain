@@ -188,7 +188,16 @@
 <circle cx="120" cy="214" r="6" style="fill:var(--cat-teal)"></circle>
 <text class="vz-t-strong" x="140" y="219">ERC-4337</text>
 <text class="vz-t-dim" x="140" y="239">协议 / 账户抽象</text></svg><figcaption>Newest first; ERC-4337 is a 2021 standard still foundational in 2026; TAP, Agent Pay, ERC-8004, AP2 and Algorand x402 sit alongside it.</figcaption></figure>
-<div class="u26-grid"><article class="u26-card" id="algorand-x402">
+<div class="u26-grid"><article class="u26-card" id="x402-transaction-proof">
+    <div class="u26-meta"><span class="u26-badge">2026-12-01</span><span class="u26-tag">Payment protocol / draft</span></div>
+    <h2>x402 transaction-proof: the buyer broadcasts and presents a hash</h2>
+    <p class="u26-p">x402 PR #4545 opened on 1 December adds transaction-proof: the buyer broadcasts an ERC-20 or native ETH transfer and presents the transaction hash; the facilitator submits nothing and only reads the chain to mark the hash as spent. It belongs to the client-submitted (payment proof) method family and supersedes the January TXID payload draft #1004.</p>
+    <dl class="u26-dl"><dt>PR / status</dt><dd>#4545，2026-12-01 09:39 UTC 提出；Draft</dd><dt>Flow</dt><dd>paymentFlow=upfront；资源服务器直接调 /settle，不调 /verify</dd><dt>Binding</dt><dd>signature（默认）、commitment、instrument；EVM 支持 signature 与 instrument</dd><dt>Key</dt><dd>network + ":" + transactionId</dd><dt>Implementation</dt><dd>spec-only；主分支无 TS / Go / Python 实现</dd></dl>
+    <div class="u26-block"><b>Why it matters</b><p>It flips who submits the transaction and who pays gas: the buyer broadcasts first and the facilitator only reads the chain, removing the submission step. For researchers of minimal-trust agent payment paths, it is a clear December specification direction — but spec-only, so far from usable.</p></div>
+    
+    <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>The PR remains a draft specification with no implementation in any language on main (60d7693, 2026-12-01); the commitment mode is undefined on EVM because calldata suffixes break some contract transfers. Payment is upfront with no defined refund path, and proof validity is bounded by maxTimeoutSeconds. It is not an active standard; the verification was a third-party reproduction on a Base fork and cannot be written up as x402 support.</p></div>
+    <p class="u26-src">Sources：<a href="https://llm4agents.com/blog/x402-exact-transaction-proof-pay-first-consumption-key-finality-audit" rel="noopener" target="_blank">LLM4Agents technical analysis (12-01, PR link + reproduction)</a></p>
+  </article><article class="u26-card" id="algorand-x402">
 <div class="u26-meta"><span class="u26-badge">2026-11-23</span><span class="u26-tag">Protocol / payments</span></div>
 <h2>Algorand x402: atomic and sponsored transactions</h2>
 <p class="u26-p">Algorand has extended its x402 support from the February technical integration to atomic and sponsored transactions: multiple actions settle together or fail together; a facilitator or service can cover network fees for gasless payment flows. x402 uses CAIP-2 network identifiers, with Algorand mainnet USDC among the default assets.</p>
