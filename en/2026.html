@@ -167,32 +167,32 @@
 <line class="vz-axis" x1="120" x2="120" y1="10" y2="54"></line>
 <circle cx="120" cy="22" r="6" style="fill:var(--cat-teal)"></circle>
 <text class="vz-t-strong" x="140" y="27">Algorand x402</text>
-<text class="vz-t-dim" x="140" y="47">协议 / 支付</text>
+<text class="vz-t-dim" x="140" y="47">Protocol / payments</text>
 <text class="vz-t-dim" text-anchor="end" x="104" y="75">2026-04-28</text>
 <line class="vz-axis" x1="120" x2="120" y1="58" y2="102"></line>
 <circle cx="120" cy="70" r="6" style="fill:var(--cat-teal)"></circle>
 <text class="vz-t-strong" x="140" y="75">AP2</text>
-<text class="vz-t-dim" x="140" y="95">协议 / 支付</text>
+<text class="vz-t-dim" x="140" y="95">Protocol / payments</text>
 <text class="vz-t-dim" text-anchor="end" x="104" y="123">2026-01-29</text>
 <line class="vz-axis" x1="120" x2="120" y1="106" y2="150"></line>
 <circle cx="120" cy="118" r="6" style="fill:var(--cat-teal)"></circle>
 <text class="vz-t-strong" x="140" y="123">ERC-8004</text>
-<text class="vz-t-dim" x="140" y="143">协议 / 身份</text>
+<text class="vz-t-dim" x="140" y="143">Protocol / identity</text>
 <text class="vz-t-dim" text-anchor="end" x="104" y="171">2025-10</text>
 <line class="vz-axis" x1="120" x2="120" y1="154" y2="198"></line>
 <circle cx="120" cy="166" r="6" style="fill:var(--cat-teal)"></circle>
 <text class="vz-t-strong" x="140" y="171">Visa TAP + Mastercard Agent Pay</text>
-<text class="vz-t-dim" x="140" y="191">协议 / 卡组织</text>
+<text class="vz-t-dim" x="140" y="191">Protocol / card networks</text>
 <text class="vz-t-dim" text-anchor="end" x="104" y="219">2021-09</text>
 <line class="vz-axis" x1="120" x2="120" y1="202" y2="246"></line>
 <circle cx="120" cy="214" r="6" style="fill:var(--cat-teal)"></circle>
 <text class="vz-t-strong" x="140" y="219">ERC-4337</text>
-<text class="vz-t-dim" x="140" y="239">协议 / 账户抽象</text></svg><figcaption>Newest first; ERC-4337 is a 2021 standard still foundational in 2026; TAP, Agent Pay, ERC-8004, AP2 and Algorand x402 sit alongside it.</figcaption></figure>
+<text class="vz-t-dim" x="140" y="239">Protocol / account abstraction</text></svg><figcaption>Newest first; ERC-4337 is a 2021 standard still foundational in 2026; TAP, Agent Pay, ERC-8004, AP2 and Algorand x402 sit alongside it.</figcaption></figure>
 <div class="u26-grid"><article class="u26-card" id="x402-svm-splits">
     <div class="u26-meta"><span class="u26-badge">2026-12-01</span><span class="u26-tag">Payment implementation / released</span></div>
     <h2>x402 SVM splits: one payment to up to nine recipients</h2>
     <p class="u26-p">The x402 Foundation published @x402/svm 2.33.0 on npm on 1 December: the exact scheme allows one Solana payment to split across a merchant plus up to eight additional recipients (nine legs) in a single transaction, for platform fees, revenue shares and referral commissions. The same version fixes verification that accepted a facilitator fee payer named inside protocol instructions.</p>
-    <dl class="u26-dl"><dt>Package / date</dt><dd>@x402/svm 2.33.0；npm 2026-12-01；tag latest</dd><dt>Splits</dt><dd>商户 + 最多 8 个额外收款方，共 9 条腿；金额为绝对单位</dd><dt>Limits</dt><dd>额外收款方合计须小于总额，商户余额须大于 0；v0/legacy ≤1232 字节，v1 ≤4096 字节</dd><dt>Advertised</dt><dd>facilitator 通过 maxSplits 声明；ataCreationSponsored 决定是否代建代币账户（租金约 0.002 SOL）</dd><dt>Verification fix</dt><dd>fee payer 出现在协议指令中即判无效；报 invalid_exact_svm_payload_transaction_fee_payer_transferring_funds</dd></dl>
+    <dl class="u26-dl"><dt>Package / date</dt><dd>@x402/svm 2.33.0；npm 2026-12-01；tag latest</dd><dt>Splits</dt><dd>Merchant + up to 8 additional payees, 9 legs total; amounts are absolute units</dd><dt>Limits</dt><dd>Additional payees must sum to less than the total and the merchant balance must be > 0; v0/legacy ≤1232 bytes, v1 ≤4096 bytes</dd><dt>Advertised</dt><dd>The facilitator declares maxSplits; ataCreationSponsored decides whether token accounts are created on behalf of users (rent ~0.002 SOL)</dd><dt>Verification fix</dt><dd>A fee payer appearing in the protocol instruction is invalid; reports invalid_exact_svm_payload_transaction_fee_payer_transferring_funds</dd></dl>
     <div class="u26-block"><b>Why it matters</b><p>It turns "one call, multiple payees" from a concept into a released SDK capability: platform fees, revenue shares and referral commissions settle in one atomic transaction instead of several requests. For teams using x402 for machine payments, this is a December feature they can upgrade to directly.</p></div>
     
     <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>Message-size limits mean the practical number of extra recipients can be below eight; splits depend on a facilitator advertising maxSplits and are not universal. The changelog does not describe an exploited incident for the fee-payer fix, so it cannot be written up as "fixed an attack". The Python package x402 2.30.0 appeared on 02 December but its description does not mention splits — whether it includes them needs testing. Source is a third-party reading of the official changelog and spec, not a directly verified x402 Foundation page.</p></div>
@@ -201,7 +201,7 @@
     <div class="u26-meta"><span class="u26-badge">2026-12-01</span><span class="u26-tag">Payment protocol / draft</span></div>
     <h2>x402 transaction-proof: the buyer broadcasts and presents a hash</h2>
     <p class="u26-p">x402 PR #4545 opened on 1 December adds transaction-proof: the buyer broadcasts an ERC-20 or native ETH transfer and presents the transaction hash; the facilitator submits nothing and only reads the chain to mark the hash as spent. It belongs to the client-submitted (payment proof) method family and supersedes the January TXID payload draft #1004.</p>
-    <dl class="u26-dl"><dt>PR / status</dt><dd>#4545，2026-12-01 09:39 UTC 提出；Draft</dd><dt>Flow</dt><dd>paymentFlow=upfront；资源服务器直接调 /settle，不调 /verify</dd><dt>Binding</dt><dd>signature（默认）、commitment、instrument；EVM 支持 signature 与 instrument</dd><dt>Key</dt><dd>network + ":" + transactionId</dd><dt>Implementation</dt><dd>spec-only；主分支无 TS / Go / Python 实现</dd></dl>
+    <dl class="u26-dl"><dt>PR / status</dt><dd>#4545, proposed 2026-12-01 09:39 UTC; Draft</dd><dt>Flow</dt><dd>paymentFlow=upfront; the resource server calls /settle directly, not /verify</dd><dt>Binding</dt><dd>signature (default), commitment, instrument; EVM supports signature and instrument</dd><dt>Key</dt><dd>network + ":" + transactionId</dd><dt>Implementation</dt><dd>Spec-only; no TS / Go / Python implementation on the main branch</dd></dl>
     <div class="u26-block"><b>Why it matters</b><p>It flips who submits the transaction and who pays gas: the buyer broadcasts first and the facilitator only reads the chain, removing the submission step. For researchers of minimal-trust agent payment paths, it is a clear December specification direction — but spec-only, so far from usable.</p></div>
     
     <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>The PR remains a draft specification with no implementation in any language on main (60d7693, 2026-12-01); the commitment mode is undefined on EVM because calldata suffixes break some contract transfers. Payment is upfront with no defined refund path, and proof validity is bounded by maxTimeoutSeconds. It is not an active standard; the verification was a third-party reproduction on a Base fork and cannot be written up as x402 support.</p></div>
@@ -210,7 +210,7 @@
 <div class="u26-meta"><span class="u26-badge">2026-11-23</span><span class="u26-tag">Protocol / payments</span></div>
 <h2>Algorand x402: atomic and sponsored transactions</h2>
 <p class="u26-p">Algorand has extended its x402 support from the February technical integration to atomic and sponsored transactions: multiple actions settle together or fail together; a facilitator or service can cover network fees for gasless payment flows. x402 uses CAIP-2 network identifiers, with Algorand mainnet USDC among the default assets.</p>
-<dl class="u26-dl"><dt>network</dt><dd>Algorand Mainnet / Testnet（CAIP-2）</dd><dt>asset</dt><dd>USDC（ASA 31566704）</dd><dt>atomic</dt><dd>分组交易全成或全败</dd><dt>sponsored</dt><dd>facilitator 代付网络费</dd><dt>status</dt><dd>技术接入已上线；交易量未披露</dd></dl>
+<dl class="u26-dl"><dt>network</dt><dd>Algorand Mainnet / Testnet（CAIP-2）</dd><dt>asset</dt><dd>USDC（ASA 31566704）</dd><dt>atomic</dt><dd>Batched transactions are all-or-nothing</dd><dt>sponsored</dt><dd>The facilitator covers network fees</dd><dt>status</dt><dd>Technical integration is live; transaction volume not disclosed</dd></dl>
 <div class="u26-block"><b>Why it matters</b><p>The hard part of agent payments is not “can pay” but making payment, authorisation and usage accounting either all hold or all roll back. Algorand’s native atomic grouping puts them into one settlement unit; sponsored transactions let an agent without ALGO pay first. For pay-per-call APIs, paid MCP tools and M2M settlement, it is a notable step in x402’s multi-chain expansion.</p></div>
 <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>Atomic grouping is an Algorand ledger capability, not a new cross-chain x402 standard; sponsored transactions still leave credit and compliance risk with the facilitator. Official pages disclose no live volume, failure rate or merchant count, and the 2026-11-23 report is secondary. It does not claim x402 is at large-scale production on Algorand, or that atomic transactions eliminate payment disputes.</p></div>
 <p class="u26-src">Sources：<a href="https://algorand.co/agentic-commerce/x402" rel="noopener" target="_blank">Algorand x402 official page</a> · <a href="https://algorand.co/agentic-commerce/x402/developers" rel="noopener" target="_blank">Algorand x402 developers</a> · <a href="https://coinmarketcap.com/community/articles/69f4ac0a7f48160f05edf0c4/" rel="noopener" target="_blank">CoinMarketCap report (2026-11-23)</a></p>
@@ -218,7 +218,7 @@
 <div class="u26-meta"><span class="u26-badge">2026-04-28</span><span class="u26-tag">Protocol / payments</span></div>
 <h2>AP2: v0.2 and donation to the FIDO Alliance</h2>
 <p class="u26-p">Google donated AP2 to FIDO and released v0.2 with Human Not Present autonomous payments; Checkout / Payment mandates, each open or closed, signed with SD-JWT.</p>
-<dl class="u26-dl"><dt>introduced</dt><dd>2025-09</dd><dt>v0.2</dt><dd>2026-04-28</dd><dt>governance</dt><dd>FIDO Alliance</dd><dt>production</dt><dd>截至 2026-10 未确认</dd></dl>
+<dl class="u26-dl"><dt>introduced</dt><dd>2025-09</dd><dt>v0.2</dt><dd>2026-04-28</dd><dt>governance</dt><dd>FIDO Alliance</dd><dt>production</dt><dd>Not confirmed as of 2026-10</dd></dl>
 <div class="u26-block"><b>Why it matters</b><p>It writes the scope of agent payment authorisation into verifiable mandates instead of passing a card number; for agent checkout, subscriptions and disputes, it is a required protocol layer.</p></div>
 <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>No publicly confirmed production transaction as of October 2026; v0.2 is only the second release; AP2 does no checkout, catalogue or settlement and must sit inside UCP or another commerce protocol; FIDO stewardship just began. It does not claim scale, or unconditional agent charging.</p></div>
 <p class="u26-src">Sources：<a href="https://blog.google/products-and-platforms/platforms/google-pay/agent-payments-protocol-fido-alliance/" rel="noopener" target="_blank">Google blog</a> · <a href="https://ap2-protocol.org/faq/" rel="noopener" target="_blank">AP2 FAQ</a></p>
@@ -226,7 +226,7 @@
 <div class="u26-meta"><span class="u26-badge">2026-01-29</span><span class="u26-tag">Protocol / identity</span></div>
 <h2>ERC-8004: Trustless Agents goes mainnet</h2>
 <p class="u26-p">Three singleton registries: Identity (ERC-721 + agent-card JSON with A2A / MCP endpoints), Reputation and Validation; integrates with x402 payments; still Draft, with v2 in development.</p>
-<dl class="u26-dl"><dt>mainnet</dt><dd>2026-01-29</dd><dt>registries</dt><dd>Identity / Reputation / Validation</dd><dt>payments</dt><dd>x402</dd><dt>status</dt><dd>Draft；v2 开发中</dd></dl>
+<dl class="u26-dl"><dt>mainnet</dt><dd>2026-01-29</dd><dt>registries</dt><dd>Identity / Reputation / Validation</dd><dt>payments</dt><dd>x402</dd><dt>status</dt><dd>Draft; v2 in development</dd></dl>
 <div class="u26-block"><b>Why it matters</b><p>It splits “why trust an unknown agent” into three queryable layers instead of “on-chain means trust”. For agent marketplaces, cross-org delegation and payments, it is the first 2026 protocol to read.</p></div>
 <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>Reputation can be sybil-attacked or farmed; validation is pluggable, not on by default; registration proves an entry exists, not capability or legality; cross-chain registrations are self-declared. It does not claim every agent must register, or that registration equals trust.</p></div>
 <p class="u26-src">Sources：<a href="https://www.8004.org/blog/welcome-to-8004" rel="noopener" target="_blank">8004 official blog</a> · <a href="https://www.8004.org/learn" rel="noopener" target="_blank">8004 learn</a></p>
@@ -234,7 +234,7 @@
 <div class="u26-meta"><span class="u26-badge">2025-10</span><span class="u26-tag">Protocol / card networks</span></div>
 <h2>Visa TAP + Mastercard Agent Pay: card networks put agent payments into live merchants</h2>
 <p class="u26-p">Visa released TAP on 14 October 2025: Web Bot Auth HTTP signatures let merchants distinguish browsing from paying, with live European purchases across 30+ issuers and merchants such as lastminute.com in July 2026, and a BILL + Billtrust B2B invoice-payment pilot in October 2026. Mastercard Agent Pay combines KYA registration, a unique Agentic Token per agent, Payment Passkeys and Verifiable Intent; it launched in the US in 2025 and went live across Singapore, Asia-Pacific and Latin America in 2026.</p>
-<dl class="u26-dl"><dt>launch</dt><dd>TAP 2025-10-14；Agent Pay 2025</dd><dt>identity</dt><dd>TAP HTTP 签名 + Agentic Directory；Mastercard KYA</dd><dt>auth</dt><dd>Visa token + 用户限额；Mastercard Passkeys + 预授权</dd><dt>status</dt><dd>2026 真实交易 / live pilots</dd><dt>settlement</dt><dd>卡网络，不是链上结算</dd></dl>
+<dl class="u26-dl"><dt>launch</dt><dd>TAP 2025-10-14；Agent Pay 2025</dd><dt>identity</dt><dd>TAP HTTP signatures + Agentic Directory; Mastercard KYA</dd><dt>auth</dt><dd>Visa tokens + user limits; Mastercard Passkeys + pre-authorization</dd><dt>status</dt><dd>2026 real transactions / live pilots</dd><dt>settlement</dt><dd>Card network, not on-chain settlement</dd></dl>
 <div class="u26-block"><b>Why it matters</b><p>It fills a missing layer: agent payments are not only on-chain. Card networks already run real transactions with signatures, tokens and biometrics. Compared with AP2’s mandate layer, it shows who authorises, who settles and who only has a spec.</p></div>
 <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>TAP and Agent Pay are different standards and cannot substitute for each other; they depend on card networks and issuers, and refunds, disputes and chargebacks stay under existing card rules. AP2 still has no publicly confirmed production transaction as of October 2026; writing “card networks are live” as “AP2 is everywhere” conflates layers.</p></div>
 <p class="u26-src">Sources：<a href="https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.21716.html?categoryid=2826687" rel="noopener" target="_blank">Visa TAP launch</a> · <a href="https://www.visa.co.uk/about-visa/newsroom/press-releases.3457328.html" rel="noopener" target="_blank">Visa Europe live</a> · <a href="https://investor.visa.com/news/news-details/2026/Visa-BILL-and-Billtrust-Launch-First-Live-Pilot-for-Trusted-AI-Agent-Payments-Between-Buyer-and-Supplier-Platforms/default.aspx" rel="noopener" target="_blank">BILL + Billtrust pilot</a> · <a href="https://www.mastercard.com/news/ap/en/newsroom/press-releases/en/2026/mastercard-delivers-its-first-live-agentic-transaction-in-singapore-with-dbs-and-uob" rel="noopener" target="_blank">Mastercard Agent Pay</a> · <a href="https://www.mastercard.com/europe/en/news-and-trends/stories/2026/agentic-commerce-identity-know-your-agent.html" rel="noopener" target="_blank">Mastercard Trust Framework</a></p>
