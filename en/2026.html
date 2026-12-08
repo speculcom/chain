@@ -161,7 +161,7 @@
 </aside>
 <main id="main">
 <section class="u26-hero"><div class="container">
-<p class="u26-kicker">Chain · 2026 additions · 2026-12-06</p>
+<p class="u26-kicker">Chain · 2026 additions · 2026-12-08</p>
 <h1 class="u26-h1">Payment specs in the agent economy:<br>authorisation, identity, card networks and the x402 draft</h1>
 <p class="u26-lede">ERC-4337 handles custom accounts without consensus changes; ERC-8004 handles why an unknown agent is trusted; AP2 handles authorisation evidence for agent payments; Visa TAP and Mastercard Agent Pay run real card-network transactions; Algorand x402 adds atomic and sponsored transactions to machine payments. The first three have very different status — a mature standard, a Draft and unconfirmed production — while card networks are live but do not replace AP2’s mandate layer. December adds two x402 updates: the released @x402/svm 2.33.0 splits one Solana payment across up to nine recipients, while transaction-proof is a spec-only draft in which the buyer broadcasts and presents a hash.</p>
 <p class="u26-note">Separating live / Draft / unconfirmed-production / card-network-live / technical-integration is the point of this page. Do not write “has a spec” as “widely used”, or “card networks are live” as “AP2 is deployed”.</p>
@@ -193,7 +193,15 @@
 <circle cx="120" cy="214" r="6" style="fill:var(--cat-teal)"></circle>
 <text class="vz-t-strong" x="140" y="219">ERC-4337</text>
 <text class="vz-t-dim" x="140" y="239">Protocol / account abstraction</text></svg><figcaption>Newest first; ERC-4337 is a 2021 standard still foundational in 2026; TAP, Agent Pay, ERC-8004, AP2 and Algorand x402 sit alongside it.</figcaption></figure>
-<div class="u26-grid"><article class="u26-card" id="x402-svm-splits">
+<div class="u26-grid"><article class="u26-card" id="interoperable-context">
+    <div class="u26-meta"><span class="u26-badge">2026-12-07</span><span class="u26-tag">Protocol / public initiative</span></div>
+    <h2>Interoperable Context: four companies pledge portable agent skills</h2>
+    <p class="u26-p">NVIDIA, Microsoft, OpenAI and Notion published an open letter on Monday 7 December, committing to expand support for interoperable-context standards: adopt and extend standards that exist, and develop those that do not, so skills, plugins and instructions can move between agents.</p>
+    <dl class="u26-dl"><dt>Signatories</dt><dd>NVIDIA, Microsoft, OpenAI, Notion</dd><dt>Form</dt><dd>An open letter inviting others to join, not a specification</dd><dt>Prior work</dt><dd>The letter names MCP, AGENTS.md, Agent Skills and Agent Plugins as “just the start”</dd><dt>Privacy</dt><dd>Conversation history, memory and personalisation may reasonably stay within a single agent or platform</dd></dl>
+    <div class="u26-block"><b>Why it matters</b><p>Re-teaching skills and context after switching agents is a real cost in multi-agent workflows. The letter turns portable skills into a shared commitment; the next thing to track is whether standards actually land.</p></div>
+    <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>This is a public initiative, not an effective standard: there is no version number, conformance test or timetable. The letter also says vendors outside the group can improve compatibility through APIs. We do not treat reported coalition size or commercial motives as facts.</p></div>
+    <p class="u26-src">Sources：<a href="https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect" rel="noopener" target="_blank">The Verge (quotes the open letter)</a></p>
+  </article><article class="u26-card" id="x402-svm-splits">
     <div class="u26-meta"><span class="u26-badge">2026-12-01</span><span class="u26-tag">Payment implementation / released</span></div>
     <h2>x402 SVM splits: one payment to up to nine recipients</h2>
     <p class="u26-p">The x402 Foundation published @x402/svm 2.33.0 on npm on 1 December: the exact scheme allows one Solana payment to split across a merchant plus up to eight additional recipients (nine legs) in a single transaction, for platform fees, revenue shares and referral commissions. The same version fixes verification that accepted a facilitator fee payer named inside protocol instructions.</p>
